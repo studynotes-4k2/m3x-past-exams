@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מבחני עבר — מקבץ 2</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Heebo","Segoe UI",Arial,sans-serif;background:#f6f4f1;color:#1d1d1f;font-size:17px;line-height:1.55}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#7a1f3d;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header a{color:#fff;text-decoration:none;font-weight:700}
+header .brand{font-size:17px}
+header .fin{background:rgba(255,255,255,.16);padding:6px 12px;border-radius:20px;font-size:15px}
+main{max-width:820px;margin:0 auto;padding:14px 14px 60px}
+h1{font-size:22px;margin:14px 0 6px}
+h2{font-size:18px;margin:22px 0 8px;color:#7a1f3d}
+p.note{color:#555;font-size:15px;margin:6px 0 14px}
+.card{display:block;background:#fff;border:1px solid #e4ded7;border-radius:14px;padding:14px 16px;margin:10px 0;text-decoration:none;color:inherit}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card b{font-size:17px}
+.card small{color:#666;font-size:14px;white-space:nowrap}
+.bar{height:6px;background:#eee6df;border-radius:4px;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:#7a1f3d;border-radius:4px}
+.q{background:#fff;border:1px solid #e4ded7;border-radius:14px;padding:14px;margin:14px 0}
+.q .src{font-size:13px;color:#8a6b5c;margin-bottom:8px}
+.q .qt{font-size:17px;margin-bottom:12px;white-space:pre-wrap}
+.q .imgw img{max-width:100%;border-radius:8px;cursor:zoom-in;border:1px solid #ddd}
+.q .imgw img.zoom{position:fixed;inset:0;margin:auto;max-width:100vw;max-height:100vh;z-index:99;cursor:zoom-out;background:#fff}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts button{display:flex;gap:10px;align-items:flex-start;text-align:right;font:inherit;background:#faf8f6;border:1.5px solid #ddd4cb;border-radius:10px;padding:11px 12px;cursor:pointer}
+.opts button .ltr{font-weight:700;color:#7a1f3d;min-width:18px}
+.opts button.good{background:#e8f6ec;border-color:#2e8b57}
+.opts button.bad{background:#fdecea;border-color:#c0392b}
+.opts button.pick{background:#eef4fb;border-color:#2f6fb0}
+.opts button.rt{border-color:#2e8b57;border-style:dashed}
+.opts button[disabled]{opacity:1;cursor:default}
+.res{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:15.5px}
+.res.good{background:#e8f6ec;color:#1e6b3f}
+.res.bad{background:#fdecea;color:#96281b}
+.res.neu{background:#f2f2f2;color:#444}
+.ex{margin-top:10px}
+.ex details{background:#f7f4f1;border:1px solid #e4ded7;border-radius:10px;padding:8px 12px;margin:8px 0}
+.ex summary{cursor:pointer;font-weight:600;font-size:15.5px}
+.ex .exb{padding-top:6px;font-size:15.5px;white-space:pre-wrap}
+.ex .exs{color:#7a6a60;font-size:13px;margin-top:6px}
+.ex .okd{border-color:#2e8b57;background:#eef8f1}
+.row{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.row button,.btn{font:inherit;background:#fff;border:1.5px solid #cfc4ba;border-radius:10px;padding:8px 14px;cursor:pointer}
+.row button.flag.on{background:#fff3d6;border-color:#d9a300;font-weight:700}
+.btn.primary{background:#7a1f3d;color:#fff;border-color:#7a1f3d;font-weight:700}
+.nav{display:flex;justify-content:space-between;margin-top:22px;gap:10px;flex-wrap:wrap}
+.nav a{color:#7a1f3d;font-weight:600;text-decoration:none}
+.pill{display:inline-block;padding:3px 10px;border:1px solid #cfc4ba;border-radius:14px;font-size:14px;margin:2px 3px;cursor:pointer;background:#fff}
+.item{padding:6px 0;border-bottom:1px dashed #e0d8d0;font-size:15px}
+@media print{header,.nav,.row,.noprint{display:none!important}.q{break-inside:avoid;border:0;border-bottom:1px solid #ccc;border-radius:0}}
+
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#/">מבחני עבר · מקבץ 2</a>
+  <a class="fin" id="finlink" href="#/finish">סיום (⚑ 0)</a>
+</header>
+<main id="app"></main>
+<script>
+window.M3X_DATA={"liver": {"id": "liver", "title": "מחלות כבד", "exams": ["2026 מועד א"], "topics": [{"id": "t1", "name": "גישה לאנזימי כבד והפרעה כרונית"}, {"id": "t2", "name": "הפטיטיס נגיפית (HBV, HCV, HAV)"}, {"id": "t3", "name": "כבד שומני ומחלות מטבוליות (MASLD, וילסון)"}, {"id": "t4", "name": "מחלות כולסטטיות ואוטואימונית (PBC, PSC, AIH)"}, {"id": "t5", "name": "נזק כבדי מתרופות ואלכוהול (DILI, ALD)"}, {"id": "t6", "name": "שחמת, יתר לחץ פורטלי וסיבוכים"}, {"id": "t7", "name": "כלי דם, נגעים וגידולי כבד"}], "qs": [{"id": "2026a-80", "topic": "t6", "src": "2026 מועד א · שאלה 80", "q": "מהו השילוב הפיזיולוגי הנכון ביתר לחץ פורטלי בחולי שחמת כבד?", "opts": ["תנגודת כבדית גבוהה וזרימה מופחתת בוריד הפורטלי", "תנגודת עורקית ספלנכנית מוגברת וזרימה מופחתת בוריד הפורטלי", "זרימה מוגברת בוריד הפורטלי ותנגודת כבדית מוגברת", "תנגודת כבדית נמוכה וזרימה מוגברת בוריד הפורטלי", "תנגודת עורקית פריפרית גבוהה ותפוקת לב מוגברת"], "ans": [2], "expl": "בשחמת הכבד יתר לחץ פורטלי נבנה משני רכיבים במקביל: עלייה בתנגודת הכבדית (כ-70% מרכיב מבני, 30% דינמי) ועלייה בזרימה הפורטלית בגלל דילוטציה עורקית ספלנכנית — המחזור ההיפר-דינמי. השילוב הנכון הוא אפוא תנגודת כבדית מוגברת עם זרימה פורטלית מוגברת.", "optExpl": ["תנגודת כבדית גבוהה נכון, אך הזרימה הפורטלית אינה מופחתת — היא דווקא עולה עקב הדילוטציה הספלנכנית.", "התנגודת העורקית הספלנכנית יורדת (וסקודילציה) ולכן הזרימה הפורטלית עולה — לא מופחתת.", "התשובה הנכונה: תנגודת כבדית מוגברת + זרימה פורטלית מוגברת (מחזור היפר-דינמי).", "תנגודת כבדית אינה נמוכה — היא מוגברת.", "התנגודת העורקית הפריפרית דווקא יורדת; תפוקת לב מוגברת נכון, אבל השילוב שגוי."], "ref": "יתר לחץ דם פורטלי, עמ׳ 243–246"}, {"id": "2026a-81", "topic": "t6", "src": "2026 מועד א · שאלה 81", "q": "מה נכון בחולי שחמת כבד עם דליות וושט שלא דיממו וללא סימנים אדומים?", "opts": ["הופעת הדליות מהווה אינדיקציה להתקנת TIPPS", "שילוב של חוסמי בטא וקשירת דליות הוכח כיעיל ביותר למניעה ראשונית של דמם", "לא תמיד חובה לטפל חובה בדליות וושט בחולי שחמת כבד", "שיעור התמותה מדמם ראשון מדליות הוושט בשל שחמת כבד הינו כ 80% -בשנה הראשונה", "הטיפול הוא חוסמי בתא לא סלקטיביים"], "ans": [4], "expl": "בדליות ושט שלא דיממו וללא סימנים אדומים, הטיפול המונע הוא חוסם בטא לא-סלקטיבי (NSBB); קרוודילול מועדף כיום למניעה ראשונית של דמם ושל דקומפנסציות נוספות.", "optExpl": ["TIPS אינו טיפול למניעה ראשונית — הוא מיועד לדימום חוזר או רפרקטורי.", "שילוב NSBB עם קשירת דליות לא הוכח כעדיף על כל אחד מהם לבד במניעה ראשונית; לא משלבים שגרתית.", "יש מקום להערכה וטיפול — דליות קטנות ללא סימנים אדומים נשקלות ל-NSBB לפי הסיכון.", "התמותה מדימום ראשון אינה 80%; הסיכון לדימום ראשון הוא כ-15–20%.", "התשובה הנכונה: NSBB (קרוודילול/פרופרנולול)."], "ref": "סיבוכי שחמת I, עמ׳ 257–258"}, {"id": "2026a-82", "topic": "t2", "src": "2026 מועד א · שאלה 82", "q": "מה נכון לגבי )?HBV (Hepatitis B virus", "opts": ["בכל נשאית בהריון יש להתחיל טיפול אנטי ויראלי בשבוע  24להריון על מנת למנוע הדבקת הילוד", "שיעור הנשאות של ילוד שנדבק מאם נשאית של  HBsAgנמוך מ5% -", "טיפול ארוך טווח ב  entecavir) NUCsאו  (tenofovirגורם ל HBsAg loss", "ה pre-genomic mRNA -משמש  templateלייצור  HBcore proteinוהpolymerase -", "לא בכל חולה לימפומה שהוא נשא של  HBsAgהמקבל טיפול אימונוסופרסיבי יש להתחיל טיפול אלא אם רמת  HBV DNA > 2000יח מל"], "ans": [3], "expl": "ב-HBV ה-pgRNA (pre-genomic RNA) משמש תבנית גם לייצור החלבון המבני HBc (core) וגם לפולימראז, וממנו נכתב ה-DNA הנגיפי החדש — מנגנון ייחודי לנגיף.", "optExpl": ["לא כל נשאית בהריון מקבלת טיפול; הטיפול נשקל לפי רמת HBV DNA (מעל ~200,000) ובטרימסטר השני.", "ללא חיסון ו-HBIG שיעור ההעברה מהאם ליילוד הוא 70–90%, ולכן הטענה שמתחת ל-5% שגויה.", "טיפול ממושך ב-NUCs מדכא את הנגיף, אך אובדן HBsAg נדיר ואינו יעד שגרתי.", "התשובה הנכונה.", "נשא HBsAg שמקבל טיפול אימונוסופרסיבי מקבל טיפול מונע ללא תלות ברמת ה-DNA."], "ref": "וירולוגיה של נגיפי דלקת הכבד, עמ׳ 33–34"}, {"id": "2026a-83", "topic": "t2", "src": "2026 מועד א · שאלה 83", "q": "בת  32מתלוננת על חולשה ,חוסר תיאבון ,שתן כהה מזה שבועיים. בדיקות מעבדה: ALT 1800 U/L AST 1100 U/L ALKP 200 U/L לויקוציטים  5000למק\"ל ,המוגלובין  12גרם לד\"ל ,טרומבוציטים  300,000למק\"ל. בילירובין  12מ\"ג/ד\"ל רובו ישיר.INR 1.3 . מהו שילוב הבדיקות הנכון שיסייע לאבחנה?", "opts": ["Ferritin, anti HAV-IgG, anti HBc-IgM, HCV .", "ANA, anti- smooth muscle Ab, anti HBsAb, HAV-IgM .", ",ANA anti HBC-IgG, HIV, HCV .פריטין", "HCV RNA, HBsAg, ANA, HAV-IgM .", "Anti-HAV-IgM, ceruloplasmin, ANA, HBcIgM ."], "ans": [1], "expl": "תמונה חריפה עם ALT 1800 ויחס AST/ALT קטן מ-1 מחייבת שלילת סיבות ויראליות ואוטואימוניות. לפי המפתח התשובה היא ב: שילוב נוגדנים עצמיים (ANA, anti-SMA) עם סמן הדבקה חריפה HAV-IgM. בהרצאה הבירור בדלקת כבד חריפה כולל סרולוגיה ויראלית (HAV, HBV, HCV) ונוגדנים עצמיים.", "optExpl": ["מתמקד בסרולוגיה ויראלית ובפריטין, אך מוותר על הסמנים האוטואימוניים (ANA/ASMA).", "התשובה לפי המפתח: ANA, anti-SMA, anti-HBs ו-HAV-IgM.", "משתמש ב-anti-HBc-IgG (סמן עבר) ולא ב-IgM, וחסר סמני אוטואימוניות מלאים.", "אפשרות סבירה קלינית (כולל HCV RNA ו-HBsAg), אך המפתח בחר ב.", "מתמקד במטבולי (צרולופלסמין) ובסמני HBV, ללא ANA/ASMA."], "ref": "דלקת כבד חריפה, עמ׳ 41–52; הפטיטיס אוטואימונית, עמ׳ 145"}, {"id": "2026a-84", "topic": "t6", "src": "2026 מועד א · שאלה 84", "q": "בן  72במעקב בגלל (Metabolic-dysfunction Associated Steatotic liver Disease) MASLD מתלונן על תפיחות הבטן בחודש האחרון ובבדיקת אולטרסאונד מאבחנים מיימת בינונית. מהו הצעד/ים הבא/ים בבירור?", "opts": ["CT .טריפאזי של הכבד בשאלה של  HCCאו ממאירות אחרת", "דיאטה דלת מלח ,שקילה והתחלת משתנים", "ניקור מיימת אבחנתי לקביעת SAAG", "בדיקת  HVPGלקביעת יתר לחץ דם פורטלי משמעותית קלינית", "ביופסיית כבד בשאלה של שחמת"], "ans": [2], "expl": "מיימת חדשה בחולה MASLD מחייבת ניקור מיימת אבחנתי: ספירת תאים ומבדלת לחישוב SAAG. SAAG של 1.1 ג/דצ\"ל ומעלה מעיד על יתר לחץ פורטלי; ערך נמוך מפנה לסיבה לא-פורטלית (ממאירות, שחפת, לבלב) ומחייב המשך בירור.", "optExpl": ["CT אינו הצעד הראשון — קודם מאפיינים את הנוזל.", "זהו טיפול, לא הצעד האבחנתי הבא; צריך לדעת קודם מה מקור המיימת.", "התשובה הנכונה: ניקור אבחנתי לקביעת SAAG.", "HVPG הוא מדד הערכה/מחקר, לא צעד שגרתי בבירור מיימת.", "ביופסיה אינה הצעד הבא לפני אפיון הנוזל."], "ref": "סיבוכי שחמת II, עמ׳ 265–270"}, {"id": "2026a-85", "topic": "t2", "src": "2026 מועד א · שאלה 85", "q": "מה נכון לגבי ?(Hepatitis C Virus) HCV", "opts": ["הנגיף גורם לשחמת הכבד ביותר מ  50%מהנדבקים", "הטיפול הנכון בחולה עם שחמת ומיימת כולל  Glecaprevir/Pibentrasvirלמשך  8שבועות", "שיעור גבוה בהדבקה ורטיקלית וביחסי מין )יותר מ (20%", "הנגיף עובר אינטגרציה לגנום של ההפטוציט וכך גורם למחלה כרונית", "הנגיף קשור בתופעות אקסטרה-הפטיות כמו וסקוליטיס ,דלקת מפרקים ,לימפומה וסוכרת"], "ans": [4], "expl": "HCV נקשר לתופעות חוץ-כבדיות: קריוגלובולינמית עם וסקוליטיס, דלקת מפרקים, לימפומה (ב-MALT) וסוכרת סוג 2.", "optExpl": ["שחמת מתפתחת בכ-20–30% מהנדבקים, לא ביותר מ-50%.", "Glecaprevir/Pibrentasvir אסור בשחמת מפוצה (Child B/C); בחולה עם מיימת נדרש משטר אחר.", "העברה ורטיקלית ומינית של HCV נמוכה (בסדר גודל של 5% ומטה).", "HCV הוא נגיף RNA שאינו משתלב בגנום; אינטגרציה מאפיינת HBV.", "התשובה הנכונה."], "ref": "הפטיטיס C כרונית, עמ׳ 53–66"}, {"id": "2026a-86", "topic": "t1", "src": "2026 מועד א · שאלה 86", "q": "בת  45המתייצגת עם הפרעה ממושכת באנזימי כבד: AST 87 ALT 92 ALP 110 GGT 45 בילירובין ואלבומין תקינים. כל האבחנות הבאות סבירות פרט ל:", "opts": ["דלקת ויראלית כרונית )(Chronic viral hepatitis", "PSC (Primary sclerosing cholangitis) .", "מחלת הכבד השומני )(MASLD", "דלקת כבד אוטואימונית )(AIH", "DILI (Drug induced liver injury) ."], "ans": [1], "expl": "AST 87 ו-ALT 92 עם ALP 110 ו-GGT 45 תקין = דפוס הפטוצלולרי טהור. PSC הוא דפוס כולסטטי (עלייה ב-ALP וב-GGT), ולכן האבחנה הפחות סבירה כאן.", "optExpl": ["הפטיטיס ויראלי כרוני מתאים לדפוס ההפטוצלולרי.", "התשובה: PSC פחות סביר ללא דפוס כולסטטי.", "MASLD נפוץ ונותן דפוס הפטוצלולרי.", "AIH מתאים (בדרך כלל עם IgG גבוה).", "DILI יכול לתת כל דפוס, כולל הפטוצלולרי."], "ref": "גישה להפרעה באנזימי כבד, עמ׳ 20–24"}, {"id": "2026a-87", "topic": "t5", "src": "2026 מועד א · שאלה 87", "q": "בן  ,36ברקע שתיית אלכוהול מופרזת של כ 100-גרם אלכוהול ביום מזה  3שנים. מתאשפז במחלקה פנימית עם תמונה קלינית ומעבדתית של  acute alcoholic hepatitisבדרגת חומרה קשה לפי חישוב .discriminant function לאחר ביצוע בירור זיהומי מקיף שהיה עקר ,הותחל פרדניזון במינון  40מ\"ג ליום בנוסף לN- - .acetyl-cysteine שבוע לאחר התחלת הטיפול לא נראה כל שיפור קליני או מעבדתי .ערך בילירובין בדם המשיך לעלות ו prothrombin time -המשיך להתארך. איזה צעד/ים מבין הצעדים הבאים הוא הנכון ביותר בטיפול בחולה?", "opts": ["להעלות מינון פרדניזון ל 60-מ\"ג ליום ולהמשיך טיפול זה ל 28-ימים סה\"כ", "התחלת טיפול אנטיביוטי ע\"י Rifaximin", "הפסקת פרדניזון והערכה לגבי אופציה של השתלת כבד דחופה במידה ומתאים", "התחלת טיפול בPentoxifylline-", "הרחבת טיפול אנטיביוטי ,הגדלת מינון סטרואידים ולקיחת תרביות דם ושתן"], "ans": [2], "expl": "בהפטיטיס אלכוהולי חמור מטפלים בפרדניזולון 40 מ\"ג ליום. אם אין ירידה בבילירובין ביום ה-7 (non-responder), מפסיקים את הסטרואידים ושוקלים השתלת כבד דחופה אם החולה מתאים.", "optExpl": ["אין להעלות מינון — מינון גבוה יותר לא הוכח כיעיל.", "ריפקסימין אינו טיפול בהפטיטיס אלכוהולי.", "התשובה הנכונה: הפסקת פרדניזון והערכה להשתלה דחופה.", "פנטוקסיפילין לא הוכח כיעיל ואינו מומלץ.", "הרחבת אנטיביוטיקה והעלאת סטרואידים אינה נכונה."], "ref": "מחלת כבד אלכוהולית, עמ׳ 141–143"}, {"id": "2026a-88", "topic": "t4", "src": "2026 מועד א · שאלה 88", "q": "בן  ,27ידוע כסובל מקוליטיס כיבית ) (Ulcerative colitisב 4-החודשים האחרונים עליה באנזימי הכבד הכולסטטיים: GGT 1100, ALKP 758 בדיקת  USבטן עליונה לא הדגים ממצא מוקדי או הרחבה של דרכי המרה. מהו השלב הבא הנכון לבירור ההפרעה?", "opts": ["ביצוע בדיקת )Endoscopic Retrograde Cholangio-Pancreatography (ERCP", "בדיקת MRCP", "ביופסיית כבד", "EUS (endoscopic US) .", "CT .טריפאזי של הכבד"], "ans": [1], "expl": "בחולה עם קוליטיס כיבית ואנזימים כולסטטיים, כשה-US אינו מדגים הרחבת דרכי מרה, החשד הוא PSC. הבדיקה האבחנתית הלא-פולשנית המועדפת היא MRCP.", "optExpl": ["ERCP הוא כלי טיפולי בעיקרו, לא אבחנתי ראשון.", "התשובה הנכונה: MRCP.", "ביופסיה אינה שלב ראשון בבירור PSC.", "EUS אינו מתאים כאן.", "CT אינו עדיף על MRCP לתיאור דרכי המרה."], "ref": "מחלות כבד כולסטטיות, עמ׳ 107–108"}, {"id": "2026a-89", "topic": "t3", "src": "2026 מועד א · שאלה 89", "q": "מה נכון לגבי כבד שומני?", "opts": ["אין כיום טיפול תרופתי יעיל להקטנת סטיאטוזיס ופיברוזיס כבדי", "סיבת המוות העיקרית בחולי  MASLDהינה שחמת כבד וסרטן כבד ראשוני )(HCC", "סרטן כבד ראשוני ) (HCCמתפתח רק בחולי שחמת הכבד במקרים של כבד שומני", "70% .מחולי כבד שומני בתסמונת מטבולית ) (MASLDיפתחו  steatohepatitisופיברוזיס מתקדם", "פעילות גופנית ,דיאטה ים תיכונית ,הורדת משקל ו life style change -מביאים לנסיגת פיברוזיס כבדי"], "ans": [4], "expl": "הטיפול הבסיסי ב-MASLD הוא שינוי אורח חיים: דיאטה ים-תיכונית, ירידת משקל ופעילות גופנית — ומחקרים מראים נסיגת פיברוזיס עם ירידה במשקל.", "optExpl": ["יש כיום טיפולים תרופתיים שהוכחו (סמגלוטיד, רזמטירום) — הטענה שאין טיפול שגויה.", "סיבת המוות העיקרית ב-MASLD היא מחלות לב וכלי דם, לא שחמת או HCC.", "HCC יכול להופיע גם ללא שחמת.", "רק מיעוט מהחולים מפתח סטיאטוהפטיטיס מתקדמת — לא 70%.", "התשובה הנכונה."], "ref": "מחלת הכבד השומני, עמ׳ 118–130"}, {"id": "2026a-90", "topic": "t4", "src": "2026 מועד א · שאלה 90", "q": "בת  ,58בחודשיים האחרונים מלינה עייפות וגרד מתגבר. במעבדה נמצאו הממצאים הבאים: אנזימים כולסטטיים ALKP 769, GGT 1200 AST 62, ALT 60 בילירובין  3.1מ\"ג% שוללת נטילת תרופות חדשות לאחרונה .סרולוגיה שלילית  HBSAGו.ANTI-HCV - מה השלב הראשון בבירור ההפרעה במקרה זה?", "opts": ["ביופסיית כבד מלעורית", "CT .טריפאזי של הכבד", "ביצוע בדיקת דם לIgM Anti-mitochondrial Antibody-", "בדיקת אולטרה-סאונד בטן עליונה", "ביצוע בדיקת )Magnetic Resonance Cholangio-pancreatography (MRCP"], "ans": [3], "expl": "אישה עם דפוס כולסטטי, גרד ועייפות מעלה חשד ל-PBC. הצעד הראשון הוא אולטרסאונד בטן עליונה לשלילת חסימת דרכי מרה; לאחריו AMA.", "optExpl": ["ביופסיה אינה שלב ראשון.", "CT אינו נדרש בשלב זה.", "IgM AMA הוא אמנם סמן המחלה, אך נשלח אחרי שלילת חסימה ב-US.", "התשובה הנכונה: אולטרסאונד בטן עליונה.", "MRCP נשקל אם ה-US אינו מסביר את התמונה."], "ref": "מחלות כבד כולסטטיות, עמ׳ 105–117"}, {"id": "2026a-91", "topic": "t5", "src": "2026 מועד א · שאלה 91", "q": "בן  , 62אלכוהוליסט ובמעקב בגלל שחמת הכבד מתלונן על חולשה ,כאבי בטן ,צהבת ,שתן כהה וחוסר תיאבון במשך מספר ימים. בבדיקתו :צהבת ,דלדול שרירים ,בלבול ואסטריקסיס ).(flapping tremor במעבדה: ALT 1200 AST 199 GGT 1100 ALP 210 בילירובין  21מ\"ג% אלבומין 3.1 INR 2.2 איזו אבחנה מבין האבחנות הבאות אינה סבירה?", "opts": ["Toxic hepatitis .", "הפטיטיס ויראלי אקוטי )(acute viral Hepatitis", "Drug induced liver injury (DILI) .", "הפטיטיס אלכוהולי חריפה )(Acute alcoholic hepatitis", "Acute autoimmune hepatitis ."], "ans": [3], "expl": "בהפטיטיס אלכוהולי חריף ה-AST לרוב נמוך מ-300 והיחס AST/ALT גדול מ-2. כאן ALT 1200 עם יחס הפוך — תמונה לא אופיינית, ולכן זו האבחנה הפחות סבירה.", "optExpl": ["הפטיטיס טוקסי מתאים לתמונה.", "הפטיטיס ויראלי חריף מתאים.", "DILI מתאים.", "התשובה הנכונה — הפחות סבירה.", "הפטיטיס אוטואימונית חריפה מתאים."], "ref": "מחלת כבד אלכוהולית, עמ׳ 135–143"}, {"id": "2026a-92", "topic": "t6", "src": "2026 מועד א · שאלה 92", "q": "בן  68ידוע כסובל משחמת הכבד ומיימת מטופלת במשתנים .הופנה למיון בגלל תפיחות הבטן ובלבול מזה מספר ימים. בבדיקה :צהבת. בילירובין 5.2 AST 180 ALT 90 GGT 500 MCV 101 ALP 210 INR 1.9 הפרעה בתפקוד הכלייתי )קריאטינין  2.4מ\"ג(% מהי הפעולה/ות הראשונה/ות מבין הבאות שיש לבצע?", "opts": ["מתן נוזלים והתחלת לקטולוז וריפקסימין בחשד לאנצפלופתיה הפטית", "ניקור מיימת אבחנתי לשלילת/אישור  SBPותרביות דם", "CT .מח ,מתן נוזלים ,תרביות דם ובדיקת אמוניה", "CT .מח לשלול אירוע מוחי כסיבה לבלבול", "הפסקת משתנים ,תרביות דם והתחלת אנטיביוטיקה רחבת טווח"], "ans": [1], "expl": "חולה שחמת עם מיימת ובלבול — קודם כל לשלול SBP: ניקור מיימת אבחנתי (PMN ≥250 = זיהום) ותרביות דם, לפני שמניחים אנצפלופתיה.", "optExpl": ["לקטולוז נכון בהמשך, אבל קודם לאבחן SBP.", "התשובה הנכונה: ניקור אבחנתי ותרביות דם.", "CT מוח אינו הצעד הראשון.", "גם לא CT לשלילת אירוע מוחי.", "הפסקת משתנים נכונה, אך אחרי הניקור האבחנתי."], "ref": "סיבוכי שחמת II, עמ׳ 260–270"}, {"id": "2026a-93", "topic": "t7", "src": "2026 מועד א · שאלה 93", "q": "מה נכון לגבי גידולי כבד?", "opts": ["בחולה עם שחמת אפשרית רק באמצעות ביופסיית כבד אבחנה של HCC (hepato-cellular (carcinoma", "בהמנגיומה כבדית מעל  2ס\"מ נדרש מעקב שנתי", "הסיכון להתמרה ממארת באדנומה הפטו-צלולרית בגודל יותר מ  5ס\"מ עולה על 50%", "ב FNH (Focal Nodular Hyperplasia) -בגודל יותר מ  5ס\"מ יש סיכון להתמרה ממארת", "HCC .בתנאים מסוימים יכול להוות התוויה להשתלת כבד"], "ans": [4], "expl": "HCC יכול להוות התוויה להשתלת כבד במסגרת קריטריוני מילאנו (גוש בודד עד 5 ס\"מ, או עד 3 גושים עד 3 ס\"מ).", "optExpl": ["בשחמת אפשר לאבחן HCC בהדמיה (LI-RADS) ללא ביופסיה.", "המנגיומה אינה דורשת מעקב שנתי.", "הסיכון להתמרה ממארת באדנומה קיים, אך נמוך בהרבה מ-50%.", "ל-FNH אין פוטנציאל ממאיר.", "התשובה הנכונה."], "ref": "גידולי כבד ממאירים ו-HCC, עמ׳ 195–200"}, {"id": "2026a-94", "topic": "t4", "src": "2026 מועד א · שאלה 94", "q": "בחולה סימפטומטית בת 42 עם הנתונים הבאים: ALT 110, AST 98, ALP 115, GGT 35, אלבומין 4.1 גר%, גלובולין 4.4. מהו שילוב הבדיקות המתאים לברור ראשוני?", "opts": ["anti mitochondrial Ab, IgG, HBsAg, HCV", "US בטן עליונה, anti-HBcAb, ANA", "ANA, IgM, HBsAg, anti mitochondrial Ab, HCV Ab", "US בטן עליונה, HBsAg, HCV Ab, ANA, IgG, anti smooth muscle", "US בטן עליונה, IgM, IgG, ANA, anti mitochondrial Ab"], "ans": [3], "expl": "גלובולין 4.4 מול אלבומין 4.1 עם דפוס הפטוצלולרי מעלים חשד להפטיטיס אוטואימונית. הבירור הראשוני: אולטרסאונד, סרולוגיה ויראלית (HBsAg, HCV Ab), ANA, IgG ו-anti-SMA.", "optExpl": ["חסר אולטרסאונד ו-anti-SMA.", "חסר IgG ו-ASMA; anti-HBcAb אינו הסמן המרכזי.", "משתמש ב-IgM, וחסרים אולטרסאונד ו-ASMA.", "התשובה הנכונה.", "חסרים anti-SMA ו-HBsAg/HCV."], "ref": "דלקת כבד אוטואימונית, עמ׳ 144–155"}, {"id": "2026a-95", "topic": "t3", "src": "2026 מועד א · שאלה 95", "q": "בן  .67ברקע סוכרת והשמנה .ב ) USאולטרסאונד( כבד שומני. בדיקות המעבדה: ALT 110 AST 78 אלבומין 4 בילירובין 0.8 INR 0.83 200,000טסיות ברור בסיסי לסיבות נוספות להפרעה באנזימי כבד היה שלילי. מה הצעד הבא בהמשך ההערכה והבירור?", "opts": ["ביופסיית כבד בשאלה של )Metabolic dysfunction-associates steato-hepatitis (MASH בגלל רמה גבוהה של אנזימי כבד", "מעקב חצי שנתי בלבד של אנזימי כבד", "המלצה לדיאטה ים תיכונית דלת פחמימות ,ירידה במשקל ופעילות גופנית של לפחות  150דקות בשבוע", "חישוב  Fib 4 scoreופיברוסקן של הכבד להערכת פיברוזיס כבדי על פי התוצאות", "MRI MRCP ."], "ans": [3], "expl": "ב-MASLD הצעד הבא הוא הערכת פיברוזיס לא-פולשנית: חישוב FIB-4, ולפי התוצאה פיברוסקן.", "optExpl": ["ביופסיה אינה הצעד הראשון.", "מעקב בלבד מפספס את הערכת הפיברוזיס.", "אורח חיים הוא הטיפול, אך השאלה על המשך ההערכה.", "התשובה הנכונה: FIB-4 ופיברוסקן.", "MRCP אינו רלוונטי."], "ref": "מחלת הכבד השומני, עמ׳ 118–130; FIB-4 עמ׳ 58–59"}, {"id": "2026a-96", "topic": "t7", "src": "2026 מועד א · שאלה 96", "q": "בת  40עם היסטוריה ידועה של קרישיות יתר מתייצגת בחדר המיון עם כאבי בטן חריפים והחמרה בתפיחות הבטן שנמשכה במהלך השבועיים האחרונים. בבדיקה פיזיקלית נמצא כבד מוגדל ורגיש ועדות למיימת. בדיקות הדם מראות עלייה  ASTו ALT -רמות תקינות של בילירובין ועלייה קלה ב.INR - מה יהיה הצעד הבא בבירור?", "opts": ["יש לבצע באופן מיידי אולטרסאונד דופלר  USלהערכת זרימת הדם בורידים ההפטיים", "בדיקת  HVPGוונוגרפיה של ורידי הכבד", "בדיקה ציטולוגית של נוזל מיימת בשאלה של ממאירות", "דיאטה דלת מלח והתחלת משתנים עם שקילה יומית", "ביופסיית כבד דחופה"], "ans": [0], "expl": "בחולה עם קרישיות יתר, כבד מוגדל ורגיש ומיימת — החשד הוא תסמונת באד-כיארי (פקקת ורידי הכבד). הצעד הראשון הוא דופלר של ורידי הכבד.", "optExpl": ["התשובה הנכונה: אולטרסאונד דופלר של הוורידים ההפטיים.", "HVPG וונוגרפיה — לאחר דופלר, לא במקומו.", "ציטולוגיה של נוזל אינה הצעד הבא.", "טיפול symptomatic, לא בירור.", "ביופסיה אינה דחופה בשלב זה."], "ref": "מחלות וסקולריות של הכבד, עמ׳ 156–164"}, {"id": "2026a-97", "topic": "t5", "src": "2026 מועד א · שאלה 97", "q": "בן  45הגיע למיון בגלל כאבי בטן וכאבים ברגליים חשודים לנוירופתיה היקפית. בדיקות הדם נמצאה הפרעה באנזימי כבד: ) ALP 122תקין עד  120יח/מל( ) GGT 900תקין עד (35 ) ALT 56תקין עד  40יח/ל( ) AST 128תקין עד  40יח/ל( בילירובין 2 אלבומין ו INR -בגדר התקין 110,000טרומבוציטופניה אנמיה מקרוציטית )(HB 11.5, MCV 120 מהי הסיבה הסבירה ביותר להפרעה המתוארת באנזימי כבד?", "opts": ["מחלת כבד שומני בשלב מוקדם", "מחלת כבד אלכוהולית", "PBC (Primary Biliary Cholangitis) .", "דלקת כבד ויראלית כרונית", "אבן בדרכי המרה )בצינור המרה הראשי(CBD -"], "ans": [1], "expl": "GGT 900 עם AST הגדול מ-ALT, MCV 120 וטרומבוציטופניה — תמונה אופיינית למחלת כבד אלכוהולית.", "optExpl": ["כבד שומני אינו נותן GGT 900 ו-MCV 120.", "התשובה הנכונה: מחלת כבד אלכוהולית.", "PBC — אישה מבוגרת עם ALP גבוה ו-AMA.", "ויראלי — נשלל בסרולוגיה.", "אבן ב-CBD — כולסטזיס עם הרחבת דרכי מרה וכאב."], "ref": "מחלת כבד אלכוהולית, עמ׳ 131–143"}, {"id": "2026a-98", "topic": "t6", "src": "2026 מועד א · שאלה 98", "q": "מה נכון לגבי סיבוכי שחמת הכבד?", "opts": ["הטיפול במיימת \"רגילה\" כולל הגבלת נתרן ,טיפול במשתנים וניקור מיימת גדול נפח כל 3-4 שבועות", "הופעת מיימת קלה ונשלטת ודליות שאינן מדממות אינן בהכרח סימן פרוגנוסטי רע", "הטיפול באנצפלופתיה כרונית כולל לקטולוז ,דיאטה עשירת חלבון ודלת נתרן", "TIPS .עלול להחמיר מיימת רפרקטורית", "אנצפלופתיה עלולה להחמיר בגלל היפוקלמיה ואלקלוזיס מטבולי )תוצאה של טיפול במשתנים למשל("], "ans": [4], "expl": "היפוקלמיה ואלקלוזיס מטבולי (למשל משימוש במשתנים) מגבירים ייצור אמוניה ומחמירים אנצפלופתיה כבדית.", "optExpl": ["מיימת רגילה מטופלת בהגבלת נתרן ובמשתנים; ניקור גדול-נפח חוזר שמור למיימת רפרקטורית.", "מיימת ודליות הן אירועי דקומפנסציה — פרוגנוזה גרועה.", "אין להגביל חלבון באנצפלופתיה; הטיפול הוא לקטולוז (± ריפקסימין).", "TIPS משמש לטיפול במיימת רפרקטורית, אך עלול להחמיר אנצפלופתיה.", "התשובה הנכונה."], "ref": "סיבוכי שחמת I–II, עמ׳ 250–270"}, {"id": "2026a-99", "topic": "t3", "src": "2026 מועד א · שאלה 99", "q": "בן  18עם הפרעות קשב וריכוז והפרעה בדיבור )דיסארטריה(. בבדיקות דם: ALT 80 AST 90 ALKP 30 אלבומין 3.5 בלירובין  0.5) 1.5ישיר( ספירת דם תקינה .בבירור נמצא צירולופלזמין נמוך .3 מהו השלב הבא לצורך אבחנה של מחלת וילסון?", "opts": ["בדיקת נחושת קשורה לצרולופלסמין בסרום", "ייעוץ גנטי לצורך אבחנה", "MRI .מח", "ביופסיית כבד לקביעת נחושת בכבד בהקדם לצורך אבחנה", "איסוף שתן לנחושת ובדיקת עיניים לטבעת קייזר פלאשר"], "ans": [4], "expl": "צרולופלסמין נמוך עם תסמינים נוירולוגיים מחייב השלמת בירור: נחושת בשתן 24 שעות ובדיקת עיניים לטבעת קייזר-פליישר.", "optExpl": ["נחושת קשורה לצרולופלסמין אינה השלב הבא.", "ייעוץ גנטי משלים, אינו מאבחן לבד.", "MRI עוזר אך אינו מאבחן.", "ביופסיה כבד — בהמשך, לא ראשון.", "התשובה הנכונה."], "ref": "מחלות כבד מטבוליות, עמ׳ 94–104"}, {"id": "2026a-100", "topic": "t5", "src": "2026 מועד א · שאלה 100", "q": "אלכוהוליסט בן  48מתלונן על בחילה וחולשה .מספר שנטל ביממה האחרונה  8כדורי פרצטאמול )אקאמול( לכאבי ראש ובטן. בבדיקות הדם :עלייה קלה בטרנסאמינזות ) (AST=42, ALT=54כאשר יתר מדדי תפקודי הכבד תקינים )בילירובין ,אלבומין ,אנזימים כולסטטיים ו.(INR - מהי הגישה הנכונה במקרה זה?", "opts": ["המינון של פראצטאמול אינו טוקסי ועל כן לא נדרשת השגחה מיוחדת", "שטיפת קיבה ושחרור מחדר מיון לאחר  4שעות של השגחה", "מדידת פראצטמול בדם )לפחות ב  2נקודות זמן( ,השגחה במסגרת אשפוז ומעקב תכוף של אנזימי כבד בילירובין וINR -", "התחלה מיידית של  N-acetylcysteinתוך ורידית )(NAC", "הפנייה למעקב שבועי אצל הרופא המטפל )רופא המשפחה( של אנזימי כבד"], "ans": [2], "expl": "בחשד להרעלת פרצטמול: מדידת רמת פרצטמול בדם (לפחות בשתי נקודות זמן), אשפוז ומעקב תכוף של אנזימי כבד, בילירובין ו-INR; NAC לפי נומוגרמת Rumack-Matthew.", "optExpl": ["8 כדורים באלכוהוליסט אינם בהכרח לא-טוקסיים; נדרשת מדידת רמה.", "שטיפת קיבה אינה שגרתית, ושחרור אחרי 4 שעות מסוכן.", "התשובה הנכונה.", "NAC מיידי רק לפי רמת הדם והנומוגרמה.", "מעקב שבועי אינו מתאים בחשד להרעלה."], "ref": "נזק כבדי מתרופות (DILI), עמ׳ 81–93"}]}};
+</script>
+<script>
+/* מבחני עבר מקבץ 2 — practice app */
+var KEY='m3x_past_v1', S;
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+S.a=S.a||{}; S.f=S.f||{};
+var app=document.getElementById('app'), CACHE={}, L='אבגדה';
+var SUBS=[{id:'liver',title:'מחלות כבד',sub:'כבד',file:'data/liver.js'},
+          {id:'id',title:'מחלות זיהומיות',sub:'זיהומיות',file:'data/id.js'},
+          {id:'gi',title:'מערכת העיכול',sub:'גסטרו',file:'data/gi.js'},
+          {id:'hema',title:'המטולוגיה',sub:'המטולוגיה',file:'data/hema.js'}];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function upd(){var n=Object.keys(S.f).filter(function(k){return S.f[k]}).length;document.getElementById('finlink').textContent='סיום (⚑ '+n+')'}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function loadSub(id,cb){ if(CACHE[id])return cb(CACHE[id]);
+  if(window.M3X_DATA&&window.M3X_DATA[id]){CACHE[id]=window.M3X_DATA[id];return cb(CACHE[id])}
+  var s=document.createElement('script'); s.src=SUBS.filter(function(x){return x.id==id})[0].file;
+  s.onload=function(){var d=window.M3X_SUB; CACHE[id]=d; cb(d)}; s.onerror=function(){cb(null)}; document.head.appendChild(s)}
+function cnt(prefix,map){var n=0;for(var k in map){if(map[k]&&k.indexOf(prefix)==0)n++}return n}
+function home(){var h='<h1>תרגול ממבחני עבר — מקבץ 2</h1><p class="note">כל השאלות מהמבחנים שחילקת, מחולקות לפי נושא. בחר/י תשובה, התשובה מהמבחן תיחשף, ואפשר לפתוח הסבר מלא לפי ההרצאות והסיכומים. סמן/י ⚑ לחזרה ובסיום אפשר להוציא PDF של המסומנות.</p>';
+  var done=0; SUBS.forEach(function(s){if(CACHE[s.id])done++});
+  h+='<div id="cards">טוען…</div>'; app.innerHTML=h;
+  var out='';
+  SUBS.forEach(function(s){
+    if(!window['__probe_'+s.id]){}
+  });
+  // probe availability by loading each file
+  var pend=SUBS.length, res=[];
+  SUBS.forEach(function(s,i){loadSub(s.id,function(d){res[i]=d; if(--pend==0)renderCards(res)})});
+}
+function renderCards(res){var h='';
+  res.forEach(function(d,i){var s=SUBS[i]; if(!d){h+='<div class="card" style="opacity:.55"><div class="row"><b>'+esc(s.title)+'</b><small>בקרוב</small></div></div>';return}
+    var tot=d.qs.length, ans=cnt(s.id+':',S.a), fl=0; for(var k in S.f){if(S.f[k]&&k.indexOf(s.id+':')==0)fl++}
+    h+='<a class="card" href="#/s/'+s.id+'"><div class="row"><b>'+esc(d.title)+'</b><small>'+ans+'/'+tot+(fl?' · ⚑'+fl:'')+'</small></div><div class="bar"><i style="width:'+(tot?Math.round(ans*100/tot):0)+'%"></i></div></a>'});
+  document.getElementById('cards').innerHTML=h}
+function subj(id){var d=CACHE[id]; if(!d){app.innerHTML='<p>טוען…</p>';loadSub(id,function(x){if(!x){app.innerHTML='<h1>לא זמין עדיין</h1><p class="note">החלק הזה בעבודה.</p><a class="btn" href="#/">חזרה</a>';return}subj(id)});return}
+  var h='<h1>'+esc(d.title)+'</h1><p class="note">'+d.qs.length+' שאלות מ-'+ (d.exams||[]).join(' · ')+'. בחר/י נושא לתרגול.</p>';
+  h+='<a class="card" href="#/s/'+id+'/all"><div class="row"><b>כל השאלות</b><small>'+cnt(id+':',S.a)+'/'+d.qs.length+'</small></div></a>';
+  d.topics.forEach(function(t){var n=d.qs.filter(function(q){return q.topic==t.id}).length; if(!n)return;
+    var a=0,f=0; d.qs.forEach(function(q){if(q.topic==t.id){if(S.a[id+':'+q.id]!==undefined)a++; if(S.f[id+':'+q.id])f++}});
+    h+='<a class="card" href="#/s/'+id+'/'+t.id+'"><div class="row"><b>'+esc(t.name)+'</b><small>'+a+'/'+n+(f?' · ⚑'+f:'')+'</small></div><div class="bar"><i style="width:'+Math.round(a*100/n)+'%"></i></div></a>'});
+  h+='<div class="nav"><a href="#/">כל הנושאים</a></div>'; app.innerHTML=h}
+function qhtml(sid,d,q,i){var k=sid+':'+q.id, ch=S.a[k], h='<div class="q" id="q'+i+'"><div class="src">'+esc(q.src)+'</div>';
+  if(q.img)h+='<div class="imgw"><img loading="lazy" alt="שאלה" src="'+q.img+'"></div>';
+  if(q.q)h+='<div class="qt">'+esc(q.q)+'</div>';
+  h+='<div class="opts">';
+  q.opts.forEach(function(o,j){var c='';if(ch!==undefined){if(j==ch)c=(q.ans.indexOf(j)>=0?'good':'bad');else if(q.ans.indexOf(j)>=0)c='rt'}
+    h+='<button class="'+c+'" data-k="'+k+'" data-j="'+j+'" '+(ch!==undefined?'disabled':'')+'><span class="ltr">'+L[j]+'</span><span>'+esc(o)+'</span></button>'});
+  h+='</div>';
+  if(ch!==undefined){var ok=q.ans.indexOf(ch)>=0, t;
+    t=(ok?'נכון. ':'לא נכון. ')+'התשובה במבחן: '+q.ans.map(function(j){return L[j]}).join(', ');
+    h+='<div class="res '+(ok?'good':'bad')+'">'+t+'</div>';
+    h+=exhtml(q,i)}
+  h+='<div class="row"><button class="flag'+(S.f[k]?' on':'')+'" data-fk="'+k+'">⚑ '+(S.f[k]?'מסומן':'סמן לחזרה')+'</button>'+(ch!==undefined?'<button data-reset="'+k+'">נסה שוב</button>':'')+'</div></div>';
+  return h}
+function exhtml(q,i){ if(!q.expl && !q.optExpl) return '';
+  var h='<div class="ex">';
+  if(q.expl)h+='<details open><summary>💡 הסבר</summary><div class="exb">'+esc(q.expl)+(q.ref?'<div class="exs">מקור: '+esc(q.ref)+'</div>':'')+'</div></details>';
+  if(q.optExpl){h+='<div class="exs" style="margin-top:6px">הסבר לכל אפשרות:</div>';
+    q.optExpl.forEach(function(t,j){if(!t)return;h+='<details class="'+(q.ans.indexOf(j)>=0?'okd':'')+'"><summary>'+L[j]+(q.ans.indexOf(j)>=0?' ✓':'')+'</summary><div class="exb">'+esc(t)+'</div></details>'})}
+  return h+'</div>'}
+function practice(sid,tid){var d=CACHE[sid]; if(!d){app.innerHTML='<p>טוען…</p>';loadSub(sid,function(){practice(sid,tid)});return}
+  var qs=d.qs.filter(function(q){return tid=='all'||q.topic==tid});
+  var tname=tid=='all'?'כל השאלות':(d.topics.filter(function(t){return t.id==tid})[0]||{}).name;
+  var h='<h1>'+esc(tname)+'</h1><p class="note">'+qs.length+' שאלות. מקור כל שאלה כתוב מעליה. אחרי בחירת תשובה נפתח ההסבר.</p>';
+  qs.forEach(function(q,i){h+=qhtml(sid,d,q,i)});
+  h+='<div class="nav"><a href="#/s/'+sid+'">הנושאים</a><a href="#/finish">סיום</a></div>';
+  app.innerHTML=h;
+  app.onclick=function(e){
+    if(e.target.tagName=='IMG'&&e.target.closest('.imgw')){e.target.classList.toggle('zoom');return}
+    var b=e.target.closest('button'); if(!b)return;
+    if(b.dataset.j!==undefined){S.a[b.dataset.k]=+b.dataset.j}
+    else if(b.dataset.fk){S.f[b.dataset.fk]=!S.f[b.dataset.fk]}
+    else if(b.dataset.reset){delete S.a[b.dataset.reset]}
+    else return;
+    save();
+    var q=b.closest('.q'), i=+q.id.slice(1);
+    q.outerHTML=qhtml(sid,d,qs[i],i);
+    window.scrollTo(0,window.scrollY);
+  };
+}
+function finish(){var ks=Object.keys(S.f).filter(function(k){return S.f[k]});
+  if(!ks.length){app.innerHTML='<h1>סיום</h1><p class="note">עוד לא סומנו שאלות. סמן/י ⚑ בשאלות שרוצים לחזור עליהן.</p><a class="btn" href="#/">לכל הנושאים</a>';return}
+  var by={}; ks.forEach(function(k){var sid=k.split(':')[0]; (by[sid]=by[sid]||[]).push(k)});
+  var ids=Object.keys(by), list=[], pend=ids.length;
+  ids.forEach(function(sid){loadSub(sid,function(d){ if(d){by[sid].forEach(function(k){var qid=k.split(':')[1]; var q=d.qs.filter(function(x){return x.id==qid})[0]; if(q)list.push({sid:sid,sub:d.title,q:q})})}
+    if(--pend==0)showFinish(list)})});
+}
+function showFinish(list){var h='<h1>סיום: '+list.length+' שאלות מסומנות</h1><p class="note">אפשר להוריד PDF (עמוד שאלה ואחריו עמוד הסבר) או להדפיס.</p><div class="row"><button class="btn primary" id="mk">צור PDF</button><button class="btn" id="pr">הדפסה / שמירה כ-PDF</button></div><p id="st" class="note"></p>';
+  list.forEach(function(x){h+='<div class="item">'+esc(x.sub)+' · '+esc(x.q.src)+' — '+esc((x.q.q||'').slice(0,90))+'</div>'});
+  h+='<div class="nav"><a href="#/">חזרה</a></div>'; app.innerHTML=h;
+  document.getElementById('mk').onclick=function(){var st=document.getElementById('st');st.textContent='יוצר…';setTimeout(function(){makePDF(list).then(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='flagged_questions_m3x.pdf';document.body.appendChild(a);a.click();st.innerHTML='נוצר. אם ההורדה לא התחילה: <a href="'+a.href+'" target="_blank">פתח את ה-PDF</a>'})['catch'](function(e){st.textContent='שגיאה: '+e})},30)};
+  document.getElementById('pr').onclick=function(){printView(list)};
+}
+function printView(list){var h='<h1 class="noprint">הדפסה</h1>'; list.forEach(function(x,i){
+  h+='<div class="q"><div class="src">'+esc(x.sub)+' · '+esc(x.q.src)+'</div><div class="qt">'+esc(x.q.q||'')+'</div><div class="opts">';
+  x.q.opts.forEach(function(o,j){h+='<div style="padding:6px 0">'+L[j]+'. '+esc(o)+'</div>'}); h+='</div></div>';
+  h+='<div class="q"><div class="src">תשובה והסבר · '+esc(x.q.src)+'</div><div class="qt"><b>תשובה: '+x.q.ans.map(function(j){return L[j]}).join(', ')+'</b>\n\n'+esc(x.q.expl||'')+(x.q.ref?'\nמקור: '+esc(x.q.ref):'')+'</div></div>'});
+  var w=window.open('','_blank'); w.document.write('<html dir="rtl" lang="he"><head><meta charset="utf-8"><title>שאלות מסומנות</title><link rel="stylesheet" href="style.css"></head><body><main>'+h+'</main></body></html>'); w.document.close(); setTimeout(function(){w.print()},400)}
+/* ---- PDF (canvas → jpeg pages) ---- */
+function mkc(){var c=document.createElement('canvas');c.width=1240;c.height=1754;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1240,1754);g.direction='rtl';g.textAlign='right';g.fillStyle='#000';return[c,g]}
+function wrap(g,t,x,y,maxw,lh){var words=String(t||'').split(/\s+/),line='';for(var i=0;i<words.length;i++){var wd=words[i],tt=line?line+' '+wd:wd;if(g.measureText(tt).width>maxw&&line){g.fillText(line,x,y);y+=lh;line=wd}else line=tt}if(line)g.fillText(line,x,y);return y+lh}
+function makePDF(list){var pages=[];
+  list.forEach(function(x,i){
+    var cg=mkc(),g=cg[1];
+    g.font='bold 30px Arial';g.fillStyle='#7a1f3d';var y=wrap(g,x.sub+' · '+x.q.src,1170,90,1100,40);
+    g.font='26px Arial';g.fillStyle='#000';y=wrap(g,x.q.q||'',1170,y+14,1100,38);
+    y+=10; x.q.opts.forEach(function(o,j){y=wrap(g,L[j]+'. '+o,1170,y,1100,36);y+=6});
+    pages.push(cg[0]);
+    var cg2=mkc(),g2=cg2[1];
+    g2.font='bold 30px Arial';g2.fillStyle='#7a1f3d';var y2=wrap(g2,'תשובה: '+x.q.ans.map(function(j){return L[j]}).join(', ')+' · '+x.q.src,1170,90,1100,40);
+    g2.font='26px Arial';g2.fillStyle='#000';y2=wrap(g2,x.q.expl||'',1170,y2+16,1100,38);
+    if(x.q.ref){g2.font='20px Arial';g2.fillStyle='#666';wrap(g2,'מקור: '+x.q.ref,1170,y2+10,1100,28)}
+    pages.push(cg2[0]);
+  });
+  var jp=pages.map(function(c){var u=c.toDataURL('image/jpeg',0.85).split(',')[1],bin=atob(u),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a});
+  return pdfFromJpegs(jp,1240,1754)}
+function pdfFromJpegs(jp,W,H){var enc=new TextEncoder(),parts=[],off=[],len=0;
+  function add(x){if(typeof x=='string')x=enc.encode(x);parts.push(x);len+=x.length}
+  function obj(n,body){off[n]=len;add(n+' 0 obj\n');if(body!==undefined)add(body)}
+  add('%PDF-1.4\n');var N=jp.length,kids=[];for(var i=0;i<N;i++)kids.push((3+i*3)+' 0 R');
+  obj(1,'<</Type/Catalog/Pages 2 0 R>>\nendobj\n');obj(2,'<</Type/Pages/Kids['+kids.join(' ')+']/Count '+N+'>>\nendobj\n');
+  for(var i=0;i<N;i++){var p=3+i*3;obj(p,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I'+i+' '+(p+1)+' 0 R>>>>/Contents '+(p+2)+' 0 R>>\nendobj\n');
+    obj(p+1,'<</Type/XObject/Subtype/Image/Width '+W+'/Height '+H+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jp[i].length+'>>\nstream\n');add(jp[i]);add('\nendstream\nendobj\n');
+    var cs='q 595 0 0 842 0 0 cm /I'+i+' Do Q';obj(p+2,'<</Length '+cs.length+'>>\nstream\n'+cs+'\nendstream\nendobj\n')}
+  var xr=len,tot=3+N*3;add('xref\n0 '+tot+'\n0000000000 65535 f \n');for(var n=1;n<tot;n++)add(('0000000000'+off[n]).slice(-10)+' 00000 n \n');
+  add('trailer\n<</Size '+tot+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');
+  return new Blob(parts,{type:'application/pdf'})}
+function route(){var h=location.hash||'#/'; window.scrollTo(0,0);
+  var m;
+  if((m=h.match(/^#\/s\/([a-z]+)\/([a-z0-9]+)/)))return practice(m[1],m[2]);
+  if((m=h.match(/^#\/s\/([a-z]+)/)))return subj(m[1]);
+  if(h=='#/finish')return finish();
+  home()}
+window.addEventListener('hashchange',route); upd(); route();
+
+</script>
+</body>
+</html>
