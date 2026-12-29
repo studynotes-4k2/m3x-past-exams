@@ -155,7 +155,7 @@ function finish(){var ks=Object.keys(S.f).filter(function(k){return S.f[k]});
 function showFinish(list){var h='<h1>סיום: '+list.length+' שאלות מסומנות</h1><p class="note">אפשר להוריד PDF (עמוד שאלה ואחריו עמוד הסבר) או להדפיס.</p><div class="row"><button class="btn primary" id="mk">צור PDF</button><button class="btn" id="pr">הדפסה / שמירה כ-PDF</button></div><p id="st" class="note"></p>';
   list.forEach(function(x){h+='<div class="item">'+esc(x.sub)+' · '+esc(x.q.src)+' — '+esc((x.q.q||'').slice(0,90))+'</div>'});
   h+='<div class="nav"><a href="#/">חזרה</a></div>'; app.innerHTML=h;
-  document.getElementById('mk').onclick=function(){var st=document.getElementById('st');st.textContent='יוצר…';setTimeout(function(){makePDF(list).then(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='flagged_questions_m3x.pdf';document.body.appendChild(a);a.click();st.innerHTML='נוצר. אם ההורדה לא התחילה: <a href="'+a.href+'" target="_blank">פתח את ה-PDF</a>'})['catch'](function(e){st.textContent='שגיאה: '+e})},30)};
+  document.getElementById('mk').onclick=function(){var st=document.getElementById('st');st.textContent='יוצר…';setTimeout(function(){try{var b=makePDF(list);var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='flagged_questions_m3x.pdf';document.body.appendChild(a);a.click();st.innerHTML='נוצר. אם ההורדה לא התחילה: <a href="'+a.href+'" target="_blank">פתח את ה-PDF</a>'}catch(e){st.textContent='שגיאה: '+e}},30)};
   document.getElementById('pr').onclick=function(){printView(list)};
 }
 function printView(list){var h='<h1 class="noprint">הדפסה</h1>'; list.forEach(function(x,i){
