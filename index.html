@@ -157,7 +157,7 @@ function finish(){var ks=Object.keys(S.f).filter(function(k){return S.f[k]});
   ids.forEach(function(sid){loadSub(sid,function(d){ if(d){by[sid].forEach(function(k){var qid=k.split(':')[1]; var q=d.qs.filter(function(x){return x.id==qid})[0]; if(q)list.push({sid:sid,sub:d.title,q:q})})}
     if(--pend==0)showFinish(list)})});
 }
-function showFinish(list){var h='<h1>סיום: '+list.length+' שאלות מסומנות</h1><p class="note">אפשר להוריד PDF (עמוד שאלה ואחריו עמוד הסבר) או להדפיס.</p><div class="row"><button class="btn primary" id="mk">צור PDF</button><button class="btn" id="pr">הדפסה / שמירה כ-PDF</button></div><p id="st" class="note"></p>';
+function showFinish(list){var h='<h1>סיום: '+list.length+' שאלות מסומנות</h1><p class="note">אפשר להוריד PDF (עמוד שאלה, ואחריו עמודי הסבר מלאים עם הסבר לכל אפשרות) או להדפיס.</p><div class="row"><button class="btn primary" id="mk">צור PDF</button><button class="btn" id="pr">הדפסה / שמירה כ-PDF</button></div><p id="st" class="note"></p>';
   list.forEach(function(x){h+='<div class="item">'+esc(x.sub)+' · '+esc(x.q.src)+' — '+esc((x.q.q||'').slice(0,90))+'</div>'});
   h+='<div class="nav"><a href="#/">חזרה</a></div>'; app.innerHTML=h;
   document.getElementById('mk').onclick=function(){var st=document.getElementById('st');st.textContent='יוצר…';setTimeout(function(){try{var b=makePDF(list);var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='flagged_questions_m3x.pdf';document.body.appendChild(a);a.click();st.innerHTML='נוצר. אם ההורדה לא התחילה: <a href="'+a.href+'" target="_blank">פתח את ה-PDF</a>'}catch(e){st.textContent='שגיאה: '+e}},30)};
@@ -166,26 +166,66 @@ function showFinish(list){var h='<h1>סיום: '+list.length+' שאלות מסו
 function printView(list){var h='<h1 class="noprint">הדפסה</h1>'; list.forEach(function(x,i){
   h+='<div class="q"><div class="src">'+esc(x.sub)+' · '+esc(x.q.src)+'</div><div class="qt">'+esc(x.q.q||'')+'</div><div class="opts">';
   x.q.opts.forEach(function(o,j){h+='<div style="padding:6px 0">'+L[j]+'. '+esc(o)+'</div>'}); h+='</div></div>';
-  h+='<div class="q"><div class="src">תשובה והסבר · '+esc(x.q.src)+'</div><div class="qt"><b>תשובה: '+x.q.ans.map(function(j){return L[j]}).join(', ')+'</b>\n\n'+esc(x.q.expl||'')+(x.q.ref?'\nמקור: '+esc(x.q.ref):'')+'</div></div>'});
+  h+='<div class="q"><div class="src">תשובה והסבר · '+esc(x.q.src)+'</div><div class="qt"><b>תשובה: '+x.q.ans.map(function(j){return L[j]}).join(', ')+'</b>\n\n'+esc(x.q.expl||'')+(x.q.ref?'\nמקור: '+esc(x.q.ref):'')+'</div>';
+  if(x.q.disputed)h+='<div class="keywarn"><b>⚠ המפתח שנוי במחלוקת</b><div>'+esc(x.q.disputed)+'</div></div>';
+  if(x.q.optExpl&&x.q.optExpl.length){
+    h+='<div class="exs" style="margin-top:10px">'+(x.q.disputed?'הסבר לכל אפשרות — מה תואם למפתח ומה לא:':'הסבר לכל אפשרות — למה נכון ולמה שאר האפשרויות שגויות:')+'</div>';
+    x.q.optExpl.forEach(function(t,j){if(!t)return;var ok=x.q.ans.indexOf(j)>=0;
+      h+='<div style="padding:8px 0;border-top:1px solid #e5e5e5"><b style="color:'+(ok?'#146c2e':'#9b1c1c')+'">'+L[j]+optLabel(x.q,j)+'</b><div>'+esc(t)+'</div></div>'});
+  }
+  h+='</div>'});
   var w=window.open('','_blank'); w.document.write('<html dir="rtl" lang="he"><head><meta charset="utf-8"><title>שאלות מסומנות</title><link rel="stylesheet" href="style.css"></head><body><main>'+h+'</main></body></html>'); w.document.close(); setTimeout(function(){w.print()},400)}
-/* ---- PDF (canvas → jpeg pages) ---- */
-function mkc(){var c=document.createElement('canvas');c.width=1240;c.height=1754;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1240,1754);g.direction='rtl';g.textAlign='right';g.fillStyle='#000';return[c,g]}
-function wrap(g,t,x,y,maxw,lh){var words=String(t||'').split(/\s+/),line='';for(var i=0;i<words.length;i++){var wd=words[i],tt=line?line+' '+wd:wd;if(g.measureText(tt).width>maxw&&line){g.fillText(line,x,y);y+=lh;line=wd}else line=tt}if(line)g.fillText(line,x,y);return y+lh}
-function makePDF(list){var pages=[];
-  list.forEach(function(x,i){
-    var cg=mkc(),g=cg[1];
-    g.font='bold 30px Arial';g.fillStyle='#7a1f3d';var y=wrap(g,x.sub+' · '+x.q.src,1170,90,1100,40);
-    g.font='26px Arial';g.fillStyle='#000';y=wrap(g,x.q.q||'',1170,y+14,1100,38);
-    y+=10; x.q.opts.forEach(function(o,j){y=wrap(g,L[j]+'. '+o,1170,y,1100,36);y+=6});
-    pages.push(cg[0]);
-    var cg2=mkc(),g2=cg2[1];
-    g2.font='bold 30px Arial';g2.fillStyle='#7a1f3d';var y2=wrap(g2,'תשובה: '+x.q.ans.map(function(j){return L[j]}).join(', ')+' · '+x.q.src,1170,90,1100,40);
-    g2.font='26px Arial';g2.fillStyle='#000';y2=wrap(g2,x.q.expl||'',1170,y2+16,1100,38);
-    if(x.q.ref){g2.font='20px Arial';g2.fillStyle='#666';wrap(g2,'מקור: '+x.q.ref,1170,y2+10,1100,28)}
-    pages.push(cg2[0]);
+/* ---- PDF (canvas → jpeg pages, flowing layout) ---- */
+var PW=1240,PH=1754,MARG=70,TOP=90;
+function mkc(){var c=document.createElement('canvas');c.width=PW;c.height=PH;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,PW,PH);g.direction='rtl';g.textAlign='right';g.fillStyle='#000';return[c,g]}
+function mkmeas(){var c=document.createElement('canvas');return c.getContext('2d')}
+function bidi(t){return String(t==null?'':t).replace(/[!-~]+(?: [!-~]+)*/g,function(m){return '\u2066'+m+'\u2069'})}
+function wraplines(g,t,maxw){var words=String(t==null?'':t).split(/\s+/),out=[],line='';
+  for(var i=0;i<words.length;i++){var w=words[i];if(!w)continue;var tt=line?line+' '+w:w;
+    if(g.measureText(tt).width>maxw&&line){out.push(line);line=w}else line=tt}
+  if(line)out.push(line);return out}
+function optLabel(q,j){var ok=q.ans.indexOf(j)>=0;
+  if(q.disputed)return ok?' ✓ תואם למפתח':' ✗ לא תואם למפתח';
+  return ok?' ✓ נכון':' ✗ למה לא נכון'}
+function pdfLayout(list){
+  var meas=mkmeas(),pages=[],cg=mkc(),g=cg[1],y=TOP,used=false,maxw=PW-2*MARG;
+  function endPage(){if(used){pages.push({canvas:cg[0],lastY:y});used=false}}
+  function newPage(){endPage();cg=mkc();g=cg[1];y=TOP}
+  function put(txt,font,color,lh,gap){
+    if(txt===undefined||txt===null||txt==='')return;
+    meas.font=font;var lines=wraplines(meas,bidi(txt),maxw);
+    y+=(gap||0);
+    for(var i=0;i<lines.length;i++){
+      if(y+lh>PH-MARG){endPage();cg=mkc();g=cg[1];y=TOP}
+      g.font=font;g.fillStyle=color;g.fillText(lines[i],PW-MARG,y);used=true;y+=lh;
+    }
+  }
+  list.forEach(function(x){
+    put(x.sub+' · '+x.q.src,'bold 30px Arial','#7a1f3d',40,0);
+    put(x.q.q||'','26px Arial','#000',38,14);
+    x.q.opts.forEach(function(o,j){put(L[j]+'. '+o,'26px Arial','#000',36,6)});
+    newPage();
+    put('תשובה: '+x.q.ans.map(function(j){return L[j]}).join(', ')+' · '+x.q.src,'bold 30px Arial','#7a1f3d',40,0);
+    put(x.q.expl||'','26px Arial','#000',38,16);
+    if(x.q.ref)put('מקור: '+x.q.ref,'20px Arial','#666',28,10);
+    if(x.q.disputed)put('⚠ המפתח שנוי במחלוקת — '+x.q.disputed,'bold 22px Arial','#8a5a00',30,16);
+    if(x.q.optExpl&&x.q.optExpl.length){
+      put(x.q.disputed?'הסבר לכל אפשרות — מה תואם למפתח ומה לא:':'הסבר לכל אפשרות — למה נכון ולמה שאר האפשרויות שגויות:','bold 22px Arial','#555',30,18);
+      x.q.optExpl.forEach(function(t,j){if(!t)return;
+        var ok=x.q.ans.indexOf(j)>=0;
+        put(L[j]+optLabel(x.q,j),'bold 24px Arial',ok?'#146c2e':'#9b1c1c',32,16);
+        put(t,'23px Arial','#111',32,2)});
+    }
+    newPage();
   });
-  var jp=pages.map(function(c){var u=c.toDataURL('image/jpeg',0.85).split(',')[1],bin=atob(u),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a});
-  return pdfFromJpegs(jp,1240,1754)}
+  endPage();
+  if(!pages.length){pages.push({canvas:mkc()[0],lastY:TOP})}
+  pages.forEach(function(p,i){var gg=p.canvas.getContext('2d');gg.textAlign='center';gg.font='20px Arial';gg.fillStyle='#888';gg.fillText('עמוד '+(i+1)+' מתוך '+pages.length,PW/2,PH-34)});
+  return pages}
+function makePDF(list){
+  var lay=pdfLayout(list);
+  var jp=lay.map(function(p){var u=p.canvas.toDataURL('image/jpeg',0.85).split(',')[1],bin=atob(u),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a});
+  return pdfFromJpegs(jp,PW,PH)}
 function pdfFromJpegs(jp,W,H){var enc=new TextEncoder(),parts=[],off=[],len=0;
   function add(x){if(typeof x=='string')x=enc.encode(x);parts.push(x);len+=x.length}
   function obj(n,body){off[n]=len;add(n+' 0 obj\n');if(body!==undefined)add(body)}
