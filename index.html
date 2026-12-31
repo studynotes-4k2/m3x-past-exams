@@ -58,6 +58,11 @@ p.note{color:#555;font-size:15px;margin:6px 0 14px}
 .res.disputed{background:#fff6e0;color:#6b4b00}
 @media print{.keywarn{background:#fff;border:1px solid #999}}
 
+.yrbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.yrbar .chip{display:inline-block;padding:6px 10px;border:1px solid #c9d2dc;border-radius:999px;font-size:14px;color:#1b3a5c;text-decoration:none;background:#fff}
+.yrbar .chip.on{background:#1b3a5c;border-color:#1b3a5c;color:#fff;font-weight:600}
+h2.yr{margin:26px 0 8px;font-size:20px;color:#1b3a5c;border-bottom:2px solid #1b3a5c;padding-bottom:4px}
+
 </style>
 </head>
 <body>
@@ -130,11 +135,21 @@ function exhtml(q,i){ if(!q.expl && !q.optExpl) return '';
   if(q.optExpl){h+='<div class="exs" style="margin-top:8px">'+(q.disputed?'הסבר לכל אפשרות — מה תואם למפתח ומה לא:':'הסבר לכל אפשרות — למה נכון ולמה שאר האפשרויות שגויות:')+'</div>';
     q.optExpl.forEach(function(t,j){if(!t)return;var ok=q.ans.indexOf(j)>=0,lbl=q.disputed?(ok?' ✓ תואם למפתח':' ✗ לא תואם למפתח'):(ok?' ✓ נכון':' ✗ למה לא נכון');h+='<details class="'+(ok?'okd':'')+'" open><summary>'+L[j]+lbl+'</summary><div class="exb">'+esc(t)+'</div></details>'})}
   return h+'</div>'}
-function practice(sid,tid){var d=CACHE[sid]; if(!d){app.innerHTML='<p>טוען…</p>';loadSub(sid,function(){practice(sid,tid)});return}
-  var qs=d.qs.filter(function(q){return tid=='all'||q.topic==tid});
+function practice(sid,tid,yr){var d=CACHE[sid]; if(!d){app.innerHTML='<p>טוען…</p>';loadSub(sid,function(){practice(sid,tid,yr)});return}
+  var all=d.qs.filter(function(q){return tid=='all'||q.topic==tid});
+  var years=[]; all.forEach(function(q){var y=q.id.slice(0,4); if(years.indexOf(y)<0)years.push(y)});
+  years.sort(function(a,b){return b-a});
+  var qs=all.filter(function(q){return !yr||q.id.slice(0,4)==yr});
+  function ord(q){var t=q.id.split('-')[0],y=+t.slice(0,4),sf=t.slice(4),w=sf=='b'?2:1,mm=/(\d+)$/.exec(q.id),n=mm?+mm[1]:0;return [y,w,n]}
+  qs.sort(function(a,b){var A=ord(a),B=ord(b); if(A[0]!=B[0])return B[0]-A[0]; if(A[1]!=B[1])return B[1]-A[1]; return A[2]-B[2]});
   var tname=tid=='all'?'כל השאלות':(d.topics.filter(function(t){return t.id==tid})[0]||{}).name;
-  var h='<h1>'+esc(tname)+'</h1><p class="note">'+qs.length+' שאלות. מקור כל שאלה כתוב מעליה. אחרי בחירת תשובה נפתח ההסבר.</p>';
-  qs.forEach(function(q,i){h+=qhtml(sid,d,q,i)});
+  var h='<h1>'+esc(tname)+'</h1>';
+  h+='<div class="yrbar"><a class="chip'+(yr?'':' on')+'" href="#/s/'+sid+'/'+tid+'">כל השנים ('+all.length+')</a>';
+  years.forEach(function(y){var n=all.filter(function(q){return q.id.slice(0,4)==y}).length; h+='<a class="chip'+(yr==y?' on':'')+'" href="#/s/'+sid+'/'+tid+'/'+y+'">'+y+' ('+n+')</a>'});
+  h+='</div>';
+  h+='<p class="note">'+qs.length+' שאלות, מהשנה החדשה לישנה. מקור כל שאלה כתוב מעליה. אחרי בחירת תשובה נפתח ההסבר.</p>';
+  var lastY='';
+  qs.forEach(function(q,i){var y=q.id.slice(0,4); if(y!=lastY){lastY=y; h+='<h2 class="yr" id="yr'+y+'">'+y+'</h2>'} h+=qhtml(sid,d,q,i)});
   h+='<div class="nav"><a href="#/s/'+sid+'">הנושאים</a><a href="#/finish">סיום</a></div>';
   app.innerHTML=h;
   app.onclick=function(e){
@@ -239,7 +254,7 @@ function pdfFromJpegs(jp,W,H){var enc=new TextEncoder(),parts=[],off=[],len=0;
   return new Blob(parts,{type:'application/pdf'})}
 function route(){var h=location.hash||'#/'; window.scrollTo(0,0);
   var m;
-  if((m=h.match(/^#\/s\/([a-z]+)\/([a-z0-9]+)/)))return practice(m[1],m[2]);
+  if((m=h.match(/^#\/s\/([a-z]+)\/([a-z0-9]+)(?:\/(\d{4}))?/)))return practice(m[1],m[2],m[3]);
   if((m=h.match(/^#\/s\/([a-z]+)/)))return subj(m[1]);
   if(h=='#/finish')return finish();
   home()}
