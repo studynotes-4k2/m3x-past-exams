@@ -90,7 +90,8 @@ function upd(){var n=Object.keys(S.f).filter(function(k){return S.f[k]}).length;
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function loadSub(id,cb){ if(CACHE[id])return cb(CACHE[id]);
   if(window.M3X_DATA&&window.M3X_DATA[id]){CACHE[id]=window.M3X_DATA[id];return cb(CACHE[id])}
-  var s=document.createElement('script'); s.src=SUBS.filter(function(x){return x.id==id})[0].file;
+  var meta=SUBS.filter(function(x){return x.id==id})[0]; if(!meta)return cb(null);
+  var s=document.createElement('script'); s.src=meta.file;
   s.onload=function(){var d=window.M3X_SUB; CACHE[id]=d; cb(d)}; s.onerror=function(){cb(null)}; document.head.appendChild(s)}
 function cnt(prefix,map){var n=0;for(var k in map){if(map[k]&&k.indexOf(prefix)==0)n++}return n}
 function home(){var h='<h1>תרגול ממבחני עבר — מקבץ 2</h1><p class="note">כל השאלות מהמבחנים שחילקת, מחולקות לפי נושא. בחר/י תשובה, התשובה מהמבחן תיחשף, ואפשר לפתוח הסבר מלא לפי ההרצאות והסיכומים. סמן/י ⚑ לחזרה ובסיום אפשר להוציא PDF של המסומנות.</p>';
@@ -255,8 +256,8 @@ function pdfFromJpegs(jp,W,H){var enc=new TextEncoder(),parts=[],off=[],len=0;
   return new Blob(parts,{type:'application/pdf'})}
 function route(){var h=location.hash||'#/'; window.scrollTo(0,0);
   var m;
-  if((m=h.match(/^#\/s\/([a-z]+)\/([a-z0-9]+)(?:\/(\d{4}))?/)))return practice(m[1],m[2],m[3]);
-  if((m=h.match(/^#\/s\/([a-z]+)/)))return subj(m[1]);
+  if((m=h.match(/^#\/s\/([a-z0-9]+)\/([a-z0-9]+)(?:\/(\d{4}))?/)))return practice(m[1],m[2],m[3]);
+  if((m=h.match(/^#\/s\/([a-z0-9]+)/)))return subj(m[1]);
   if(h=='#/finish')return finish();
   home()}
 window.addEventListener('hashchange',route); upd(); route();
