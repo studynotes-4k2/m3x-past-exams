@@ -137,7 +137,7 @@ function exhtml(q,i){ if(!q.expl && !q.optExpl) return '';
   var h='<div class="ex">';
   if(q.expl)h+='<details open><summary>💡 הסבר</summary><div class="exb">'+esc(q.expl)+(q.ref?'<div class="exs">מקור: '+esc(q.ref)+'</div>':'')+'</div></details>';
   if(q.optExpl){h+='<div class="exs" style="margin-top:8px">'+(q.disputed?'הסבר לכל אפשרות — מה תואם למפתח ומה לא:':'הסבר לכל אפשרות — למה נכון ולמה שאר האפשרויות שגויות:')+'</div>';
-    q.optExpl.forEach(function(t,j){if(!t)return;var ok=q.ans.indexOf(j)>=0,lbl=q.disputed?(ok?' ✓ תואם למפתח':' ✗ לא תואם למפתח'):(ok?' ✓ נכון':' ✗ למה לא נכון');h+='<details class="'+(ok?'okd':'')+'" open><summary>'+L[j]+lbl+'</summary><div class="exb">'+esc(t)+'</div></details>'})}
+    order(q).forEach(function(j,p){var t=q.optExpl[j];if(!t)return;var ok=q.ans.indexOf(j)>=0,lbl=q.disputed?(ok?' ✓ תואם למפתח':' ✗ לא תואם למפתח'):(ok?' ✓ נכון':' ✗ למה לא נכון');h+='<details class="'+(ok?'okd':'')+'" open><summary>'+L[p]+lbl+'</summary><div class="exb">'+esc(t)+'</div></details>'})}
   return h+'</div>'}
 function practice(sid,tid,yr){var d=CACHE[sid]; if(!d){app.innerHTML='<p>טוען…</p>';loadSub(sid,function(){practice(sid,tid,yr)});return}
   var all=d.qs.filter(function(q){return tid=='all'||q.topic==tid});
